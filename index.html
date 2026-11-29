@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#f7f8f5">
+        <meta name="description" content="Keep every job application organized, follow up with confidence, and find your next opportunity with Trackly.">
+        <link rel="stylesheet" href="style.css?v=2">
+        <title>Trackly — Your job search, in one place</title>
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="brand" href="#" aria-label="Trackly home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 16.5 13 22l12-13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 3.5a12.5 12.5 0 1 0 12.5 12.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>trackly</span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#how-it-works">How it works</a>
+                <a href="#about">About</a>
+            </nav>
+            <a class="header-login" href="#sign-in">Sign in <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <main>
+            <section class="hero page-width" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to find your next role</div>
+                    <h1 id="hero-title">Your job search,<br> <span>all in one place.</span></h1>
+                    <p class="hero-description">Keep applications moving, remember every conversation, and spend less time on spreadsheets. Your next opportunity starts with a little more clarity.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#sign-in">Get started <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <div class="social-proof">
+                        <div class="avatar-stack" aria-hidden="true">
+                            <span class="avatar avatar-one"></span>
+                            <span class="avatar avatar-two"></span>
+                            <span class="avatar avatar-three"></span>
+                        </div>
+                        <p><strong>A more organized search</strong><br>One clear view of what comes next</p>
+                    </div>
+                </div>
+
+                <div class="preview-wrap" aria-label="Preview of the Trackly application dashboard">
+                    <div class="preview-glow"></div>
+                    <div class="dashboard-preview">
+                        <div class="preview-topbar">
+                            <div class="preview-brand"><span class="mini-mark">✓</span> trackly</div>
+                            <div class="preview-top-actions"><span class="preview-search">⌕ <span>Search applications</span></span><span class="preview-profile" aria-hidden="true"></span></div>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-greeting">
+                                <div><span class="preview-date">YOUR OVERVIEW</span><h2>Your next steps <span>✳</span></h2><p>Here's how your job search is looking.</p></div>
+                                <span class="preview-add">＋ Add application</span>
+                            </div>
+                            <div class="stat-grid">
+                                <div class="stat-card"><span>Applications</span><strong>0</strong><small>No applications yet</small></div>
+                                <div class="stat-card"><span>Interviews</span><strong>0</strong><small>Nothing scheduled yet</small></div>
+                                <div class="stat-card"><span>Offers</span><strong>0</strong><small>No offers yet</small></div>
+                            </div>
+                            <div class="application-panel">
+                                <div class="panel-heading"><strong>Recent applications</strong><span>View all →</span></div>
+                                <p>No applications yet. Add one to start tracking your search.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-note"><span class="note-icon">↗</span><span><strong>Stay organized</strong><small>Keep your next step in view</small></span></div>
+                </div>
+            </section>
+
+            <section class="role-section page-width" id="sign-in" aria-labelledby="role-title">
+                <div class="section-intro">
+                    <span class="section-kicker">WELCOME TO TRACKLY</span>
+                    <h2 id="role-title">A better search starts here.</h2>
+                    <p>Choose the space that fits what you're here to do.</p>
+                </div>
+                <div class="role-grid">
+                    <article class="role-card seeker-card" id="job-seeker-login">
+                        <div class="role-icon seeker-icon" aria-hidden="true">✦</div>
+                        <div class="role-content">
+                            <span class="role-label">FOR CANDIDATES</span>
+                            <h3>Looking for your next role?</h3>
+                            <p>Organize applications, track interviews, and keep every follow-up on your radar.</p>
+                            <details>
+                                <summary class="role-link seeker-link">Candidate sign in <span aria-hidden="true">→</span></summary>
+                                <form class="login-form" data-auth-form="sign-in" method="post">
+                                    <input type="hidden" name="role" value="job-seeker">
+                                    <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" placeholder="Enter your email address" required></label>
+                                    <label>Password (exactly 8 characters)<input type="password" name="password" autocomplete="current-password" minlength="8" maxlength="8" placeholder="Enter your 8-character password" required></label>
+                                    <button class="button button-primary login-submit" type="submit">Sign in as a candidate <span aria-hidden="true">→</span></button>
+                                    <p class="login-status" role="status" aria-live="polite"></p>
+                                </form>
+                            </details>
+                            <details>
+                                <summary class="role-link seeker-link">Create a candidate account <span aria-hidden="true">→</span></summary>
+                                <form class="login-form" data-auth-form="register" method="post">
+                                    <input type="hidden" name="role" value="job-seeker">
+                                    <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" required></label>
+                                    <label>Password (exactly 8 characters)<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="8" required></label>
+                                    <label>Confirm password<input type="password" name="password_confirmation" autocomplete="new-password" minlength="8" maxlength="8" required></label>
+                                    <button class="button button-primary login-submit" type="submit">Create candidate account <span aria-hidden="true">→</span></button>
+                                    <p class="login-status" role="status" aria-live="polite"></p>
+                                </form>
+                            </details>
+                        </div>
+                    </article>
+                    <article class="role-card recruiter-card" id="recruiter-login">
+                        <div class="role-icon recruiter-icon" aria-hidden="true">↗</div>
+                        <div class="role-content">
+                            <span class="role-label">FOR RECRUITERS</span>
+                            <h3>Hiring great people?</h3>
+                            <p>Keep candidate conversations, hiring stages, and next steps easy to follow.</p>
+                            <details>
+                                <summary class="role-link recruiter-link">Recruiter sign in <span aria-hidden="true">→</span></summary>
+                                <form class="login-form" data-auth-form="sign-in" method="post">
+                                    <input type="hidden" name="role" value="recruiter">
+                                    <label>Work email<input type="email" name="email" autocomplete="username" maxlength="254" placeholder="Enter your work email" required></label>
+                                    <label>Password (exactly 8 characters)<input type="password" name="password" autocomplete="current-password" minlength="8" maxlength="8" placeholder="Enter your 8-character password" required></label>
+                                    <button class="button button-primary login-submit recruiter-submit" type="submit">Sign in as a recruiter <span aria-hidden="true">→</span></button>
+                                    <p class="login-status" role="status" aria-live="polite"></p>
+                                </form>
+                            </details>
+                            <details>
+                                <summary class="role-link recruiter-link">Request a recruiter account <span aria-hidden="true">→</span></summary>
+                                <form class="login-form" data-auth-form="register" method="post">
+                                    <input type="hidden" name="role" value="recruiter">
+                                    <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="Enter your work email" required></label>
+                                    <label>Password (exactly 8 characters)<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="8" required></label>
+                                    <label>Confirm password<input type="password" name="password_confirmation" autocomplete="new-password" minlength="8" maxlength="8" required></label>
+                                    <button class="button button-primary login-submit recruiter-submit" type="submit">Request recruiter access <span aria-hidden="true">→</span></button>
+                                    <p class="login-status" role="status" aria-live="polite"></p>
+                                </form>
+                            </details>
+                        </div>
+                    </article>
+                </div>
+                <p class="access-note">
+                    <span id="session-message" aria-live="polite">Browser-only demo: accounts stay in this browser. Do not use a real password.</span>
+                    <button class="button button-primary login-submit" id="sign-out" type="button" hidden>Sign out</button>
+                </p>
+            </section>
+
+            <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+                <div class="page-width how-inner">
+                    <div class="how-heading">
+                        <span class="section-kicker">A LITTLE LESS CHAOS</span>
+                        <h2 id="how-title">Everything you need.<br><span>Nothing you don't.</span></h2>
+                        <p>Trackly gives your job search a home, so you can focus on the opportunities that matter.</p>
+                    </div>
+                    <div class="feature-list">
+                        <article class="feature">
+                            <span class="feature-number">01</span>
+                            <div><h3>See your whole search</h3><p>Keep company details, roles, dates, and application statuses together in one simple view.</p></div>
+                            <span class="feature-arrow" aria-hidden="true">↗</span>
+                        </article>
+                        <article class="feature">
+                            <span class="feature-number">02</span>
+                            <div><h3>Stay ahead of every next step</h3><p>Know who to follow up with, what is coming up, and where each conversation stands.</p></div>
+                            <span class="feature-arrow" aria-hidden="true">↗</span>
+                        </article>
+                        <article class="feature">
+                            <span class="feature-number">03</span>
+                            <div><h3>Make progress feel manageable</h3><p>Turn a busy search into small, clear steps you can keep moving forward.</p></div>
+                            <span class="feature-arrow" aria-hidden="true">↗</span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer page-width" id="about">
+            <a class="brand footer-brand" href="#" aria-label="Trackly home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5 13 22l12-13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.5a12.5 12.5 0 1 0 12.5 12.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>trackly</span></a>
+            <p>A little more clarity for your next career move.</p>
+            <span class="footer-copyright">© 2026 Trackly</span>
+        </footer>
+        <script>
+            const accountPrefix = "trackly.demo.account.v1";
+            const sessionKey = "trackly.demo.session.v1";
+            const applicationStorageKey = "tracklyApplications";
+            const dataCleanupKey = "trackly.demo.data-cleanup.v1";
+            const passwordIterations = 150000;
+            const requiredPasswordLength = 8;
+            const sessionMessage = document.getElementById("session-message");
+            const signOutButton = document.getElementById("sign-out");
+            class DemoAuthError extends Error {}
+
+            function clearExistingDemoData() {
+                try {
+                    if (localStorage.getItem(dataCleanupKey) === "complete") {
+                        return;
+                    }
+                    const keysToRemove = [];
+                    for (let index = 0; index < localStorage.length; index += 1) {
+                        const key = localStorage.key(index);
+                        if (
+                            key === sessionKey ||
+                            key === applicationStorageKey ||
+                            (key && key.startsWith(`${accountPrefix}:`))
+                        ) {
+                            keysToRemove.push(key);
+                        }
+                    }
+                    keysToRemove.forEach((key) => localStorage.removeItem(key));
+                    localStorage.setItem(dataCleanupKey, "complete");
+                } catch (error) {
+                    throw new DemoAuthError("Could not clear previous local demo data. Check browser storage and try again.", { cause: error });
+                }
+            }
+
+            function setStatus(element, message, state = "") {
+                element.textContent = message;
+                element.dataset.state = state;
+            }
+
+            function normalizedEmail(email) {
+                return email.trim().toLowerCase();
+            }
+
+            function accountKey(role, email) {
+                return `${accountPrefix}:${role}:${encodeURIComponent(normalizedEmail(email))}`;
+            }
+
+            function storageGet(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (error) {
+                    throw new DemoAuthError("This browser does not allow local demo storage.", { cause: error });
+                }
+            }
+
+            function storageSet(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (error) {
+                    throw new DemoAuthError("The browser could not save this demo account.", { cause: error });
+                }
+            }
+
+            function bytesToBase64(bytes) {
+                let binary = "";
+                for (const byte of bytes) {
+                    binary += String.fromCharCode(byte);
+                }
+                return btoa(binary);
+            }
+
+            function base64ToBytes(value) {
+                const binary = atob(value);
+                return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+            }
+
+            async function passwordVerifier(password, salt) {
+                if (!crypto.subtle) {
+                    throw new DemoAuthError("Password verification is unavailable. Open this page on localhost in a modern browser.");
+                }
+                const key = await crypto.subtle.importKey(
+                    "raw",
+                    new TextEncoder().encode(password),
+                    "PBKDF2",
+                    false,
+                    ["deriveBits"]
+                );
+                const result = await crypto.subtle.deriveBits(
+                    { name: "PBKDF2", salt, iterations: passwordIterations, hash: "SHA-256" },
+                    key,
+                    256
+                );
+                return bytesToBase64(new Uint8Array(result));
+            }
+
+            function equalStrings(left, right) {
+                if (left.length !== right.length) {
+                    return false;
+                }
+                let difference = 0;
+                for (let index = 0; index < left.length; index += 1) {
+                    difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+                }
+                return difference === 0;
+            }
+
+            function showSession(role, email) {
+                const roleLabel = role === "recruiter" ? "recruiter" : "candidate";
+                sessionMessage.textContent = `Signed in locally as ${email} (${roleLabel}). Demo only; this is not a secure account.`;
+                signOutButton.hidden = false;
+            }
+
+            function restoreSession() {
+                const savedSession = storageGet(sessionKey);
+                if (!savedSession) {
+                    return;
+                }
+                const session = JSON.parse(savedSession);
+                if (
+                    !session ||
+                    !["job-seeker", "recruiter"].includes(session.role) ||
+                    typeof session.email !== "string"
+                ) {
+                    throw new DemoAuthError("Saved demo sign-in data is invalid. Sign out and try again.");
+                }
+                showSession(session.role, session.email);
+            }
+
+            async function handleAuthSubmit(event) {
+                event.preventDefault();
+                const form = event.currentTarget;
+                const status = form.querySelector(".login-status");
+                const values = new FormData(form);
+                const role = values.get("role");
+                const email = normalizedEmail(values.get("email"));
+                const password = values.get("password");
+                const isRegistration = form.dataset.authForm === "register";
+                setStatus(status, "");
+
+                if (password.length !== requiredPasswordLength) {
+                    setStatus(status, "Passwords must be exactly 8 characters.", "error");
+                    return;
+                }
+
+                if (isRegistration && password !== values.get("password_confirmation")) {
+                    setStatus(status, "Passwords do not match.", "error");
+                    return;
+                }
+
+                let dashboardTab;
+                try {
+                    const key = accountKey(role, email);
+                    if (isRegistration) {
+                        if (storageGet(key)) {
+                            setStatus(status, "A demo account already exists for this role and email. Sign in instead.", "error");
+                            return;
+                        }
+                    } else {
+                        const savedAccount = storageGet(key);
+                        if (!savedAccount) {
+                            setStatus(status, "No demo account exists for this role and email in this browser. Create one first.", "error");
+                            return;
+                        }
+                        const account = JSON.parse(savedAccount);
+                        if (
+                            !account ||
+                            account.version !== 1 ||
+                            typeof account.salt !== "string" ||
+                            typeof account.verifier !== "string"
+                        ) {
+                            throw new DemoAuthError("Saved demo account data is invalid.");
+                        }
+                    }
+
+                    dashboardTab = window.open("about:blank", "_blank");
+                    if (!dashboardTab) {
+                        setStatus(status, "The dashboard tab was blocked. Allow pop-ups for this page and try again.", "error");
+                        return;
+                    }
+                    if (isRegistration) {
+                        const salt = crypto.getRandomValues(new Uint8Array(16));
+                        const verifier = await passwordVerifier(password, salt);
+                        storageSet(key, JSON.stringify({
+                            version: 1,
+                            salt: bytesToBase64(salt),
+                            verifier,
+                        }));
+                        storageSet(sessionKey, JSON.stringify({ role, email }));
+                        dashboardTab.location.replace(new URL("dashboard.html?v=2", window.location.href).href);
+                        showSession(role, email);
+                        setStatus(status, "Demo account created. The dashboard opened in a new tab.", "success");
+                        form.reset();
+                        return;
+                    }
+
+                    const account = JSON.parse(storageGet(key));
+                    const verifier = await passwordVerifier(password, base64ToBytes(account.salt));
+                    if (!equalStrings(verifier, account.verifier)) {
+                        dashboardTab.close();
+                        setStatus(status, "Email or password is incorrect for this local demo account.", "error");
+                        return;
+                    }
+                    storageSet(sessionKey, JSON.stringify({ role, email }));
+                    dashboardTab.location.replace(new URL("dashboard.html?v=2", window.location.href).href);
+                    showSession(role, email);
+                    setStatus(status, "Signed in. The dashboard opened in a new tab.", "success");
+                    form.reset();
+                } catch (error) {
+                    if (dashboardTab && !dashboardTab.closed) {
+                        dashboardTab.close();
+                    }
+                    console.error("Local demo authentication failed.", error);
+                    const message = error instanceof DemoAuthError
+                        ? error.message
+                        : "Local demo sign-in failed. Check browser support and try again.";
+                    setStatus(status, message, "error");
+                }
+            }
+
+            document.querySelectorAll("[data-auth-form]").forEach((form) => {
+                form.addEventListener("submit", handleAuthSubmit);
+            });
+
+            signOutButton.addEventListener("click", () => {
+                try {
+                    localStorage.removeItem(sessionKey);
+                    sessionMessage.textContent = "Signed out. Your local demo account remains in this browser.";
+                    signOutButton.hidden = true;
+                } catch (error) {
+                    console.error("Local demo sign-out failed.", error);
+                    sessionMessage.textContent = "The browser could not clear the local demo sign-in.";
+                }
+            });
+
+            try {
+                clearExistingDemoData();
+                restoreSession();
+            } catch (error) {
+                console.error("Could not restore local demo sign-in.", error);
+                sessionMessage.textContent = error instanceof DemoAuthError
+                    ? error.message
+                    : "Could not read the saved local demo sign-in.";
+            }
+        </script>
+    </body>
+</html>
