@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#f7f8f5">
+        <meta name="theme-color" content="#F5F7FA">
         <meta name="description" content="Your Trackly dashboard for keeping career opportunities and hiring moving.">
         <link rel="stylesheet" href="dashboard1.css?v=2">
         <title>Trackly Dashboard</title>
@@ -167,6 +167,9 @@
                 <label>Company name<input name="company" type="text" autocomplete="organization" maxlength="80" required></label>
                 <label>Job title<input name="jobTitle" type="text" maxlength="100" required></label>
                 <label>Date applied<input name="date" type="date" required></label>
+                <label>Resume (PDF)
+                    <input name="resume" type="file" accept=".pdf,application/pdf" required>
+                </label>
                 <p class="application-review-note">A recruiter will review your application and update you on next steps.</p>
                 <p class="application-form-status" id="application-form-status" role="status" aria-live="polite"></p>
                 <div class="application-form-actions">
@@ -174,6 +177,13 @@
                     <button class="add-application-button" type="submit">Save application <span aria-hidden="true">→</span></button>
                 </div>
             </form>
+        </dialog>
+        <dialog class="resume-dialog" id="resume-dialog" aria-labelledby="resume-dialog-title">
+            <div class="resume-dialog-heading">
+                <strong id="resume-dialog-title">Candidate resume</strong>
+                <button class="dialog-close" type="button" aria-label="Close resume" id="close-resume-dialog">×</button>
+            </div>
+            <iframe class="resume-viewer" id="resume-viewer" title="Candidate resume PDF"></iframe>
         </dialog>
         <script>
             (() => {
@@ -314,8 +324,90 @@
             const applicationForm = document.getElementById('application-form');
             const applicationFormStatus = document.getElementById('application-form-status');
             const applicationFeedback = document.getElementById('application-feedback');
+            const resumeDialog = document.getElementById('resume-dialog');
+            const resumeViewer = document.getElementById('resume-viewer');
+            const resumeDialogTitle = document.getElementById('resume-dialog-title');
             let savedApplications = [];
             let applicationStorageAvailable = true;
+            let resumeObjectUrl = '';
+            const resumeDatabaseName = 'trackly-resumes';
+            const resumeStoreName = 'resumes';
+
+            function openResumeDatabase() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(resumeDatabaseName, 1);
+                    request.onupgradeneeded = () => {
+                        const database = request.result;
+                        if (!database.objectStoreNames.contains(resumeStoreName)) {
+                            database.createObjectStore(resumeStoreName);
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async function saveResume(resumeId, file) {
+                const database = await openResumeDatabase();
+                await new Promise((resolve, reject) => {
+                    const transaction = database.transaction(resumeStoreName, 'readwrite');
+                    transaction.objectStore(resumeStoreName).put(file, resumeId);
+                    transaction.oncomplete = () => resolve();
+                    transaction.onerror = () => reject(transaction.error);
+                });
+                database.close();
+            }
+
+            async function getResume(resumeId) {
+                const database = await openResumeDatabase();
+                const file = await new Promise((resolve, reject) => {
+                    const transaction = database.transaction(resumeStoreName, 'readonly');
+                    const request = transaction.objectStore(resumeStoreName).get(resumeId);
+                    request.onsuccess = () => resolve(request.result || null);
+                    request.onerror = () => reject(request.error);
+                });
+                database.close();
+                return file;
+            }
+
+            async function openResume(application) {
+                if (!application.resumeId) {
+                    applicationFeedback.textContent = 'No resume was attached to this application.';
+                    applicationFeedback.hidden = false;
+                    return;
+                }
+                try {
+                    const file = await getResume(application.resumeId);
+                    if (!(file instanceof Blob)) {
+                        throw new Error('Resume not found.');
+                    }
+                    if (resumeObjectUrl) {
+                        URL.revokeObjectURL(resumeObjectUrl);
+                    }
+                    resumeObjectUrl = URL.createObjectURL(file);
+                    resumeDialogTitle.textContent = application.resumeName || 'Candidate resume';
+                    resumeViewer.src = resumeObjectUrl;
+                    resumeDialog.showModal();
+                } catch (error) {
+                    console.error('Unable to open resume.', error);
+                    applicationFeedback.textContent = 'The resume could not be opened in this browser.';
+                    applicationFeedback.hidden = false;
+                }
+            }
+
+            document.getElementById('close-resume-dialog').addEventListener('click', () => resumeDialog.close());
+            resumeDialog.addEventListener('close', () => {
+                resumeViewer.removeAttribute('src');
+                if (resumeObjectUrl) {
+                    URL.revokeObjectURL(resumeObjectUrl);
+                    resumeObjectUrl = '';
+                }
+            });
+            resumeDialog.addEventListener('click', (event) => {
+                if (event.target === resumeDialog) {
+                    resumeDialog.close();
+                }
+            });
 
             document.getElementById('dashboard-sign-out').addEventListener('click', () => {
                 try {
@@ -337,6 +429,8 @@
                     && typeof value.date === 'string'
                     && /^\d{4}-\d{2}-\d{2}$/.test(value.date)
                     && Object.prototype.hasOwnProperty.call(applicationStatusClasses, value.status)
+                    && (value.resumeId === undefined || typeof value.resumeId === 'string')
+                    && (value.resumeName === undefined || typeof value.resumeName === 'string')
                     && (value.followUpDate === undefined || value.followUpDate === '' || /^\d{4}-\d{2}-\d{2}$/.test(value.followUpDate))
                     && (value.interviewDate === undefined || value.interviewDate === '' || /^\d{4}-\d{2}-\d{2}$/.test(value.interviewDate))
                     && (value.interviewTime === undefined || value.interviewTime === '' || /^\d{2}:\d{2}$/.test(value.interviewTime));
@@ -398,6 +492,15 @@
                 const dateCell = document.createElement('span');
                 dateCell.className = 'date-cell';
                 dateCell.textContent = formatDate(application.date);
+                if (application.resumeId) {
+                    const resumeButton = document.createElement('button');
+                    resumeButton.type = 'button';
+                    resumeButton.className = 'resume-button';
+                    resumeButton.textContent = 'View resume';
+                    resumeButton.setAttribute('aria-label', `View resume for ${application.company}`);
+                    resumeButton.addEventListener('click', () => openResume(application));
+                    dateCell.append(document.createElement('br'), resumeButton);
+                }
 
                 row.append(personCell, statusCell, dateCell);
                 return row;
@@ -496,6 +599,14 @@
                 const details = document.createElement('p');
                 details.textContent = `${application.submittedBy || 'Candidate'} · Applied ${formatDate(application.date)}`;
                 candidate.append(title, details);
+                if (application.resumeId) {
+                    const resumeButton = document.createElement('button');
+                    resumeButton.type = 'button';
+                    resumeButton.className = 'resume-button';
+                    resumeButton.textContent = 'View resume PDF';
+                    resumeButton.addEventListener('click', () => openResume(application));
+                    candidate.append(resumeButton);
+                }
 
                 const status = document.createElement('span');
                 status.className = `status ${applicationStatusClasses[application.status]}`;
@@ -789,17 +900,36 @@
                     }
                 });
 
-                applicationForm.addEventListener('submit', (event) => {
+                applicationForm.addEventListener('submit', async (event) => {
                     event.preventDefault();
                     applicationFormStatus.textContent = '';
 
                     const formData = new FormData(applicationForm);
+                    const resumeFile = formData.get('resume');
+                    if (!(resumeFile instanceof File) || resumeFile.size === 0) {
+                        applicationFormStatus.textContent = 'Upload a PDF resume.';
+                        return;
+                    }
+                    if (
+                        resumeFile.type !== 'application/pdf'
+                        && !resumeFile.name.toLowerCase().endsWith('.pdf')
+                    ) {
+                        applicationFormStatus.textContent = 'The resume must be a PDF file.';
+                        return;
+                    }
+                    if (resumeFile.size > 5 * 1024 * 1024) {
+                        applicationFormStatus.textContent = 'The resume PDF must be 5 MB or smaller.';
+                        return;
+                    }
+                    const resumeId = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
                     const application = {
                         id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
                         company: String(formData.get('company')).trim(),
                         jobTitle: String(formData.get('jobTitle')).trim(),
                         date: String(formData.get('date')),
                         submittedBy: email,
+                        resumeId,
+                        resumeName: resumeFile.name,
                         status: 'Pending review'
                     };
 
@@ -813,6 +943,14 @@
                     }
                     if (!applicationStorageAvailable) {
                         applicationFormStatus.textContent = 'Saved applications are unavailable. Check this browser’s storage and try again.';
+                        return;
+                    }
+
+                    try {
+                        await saveResume(resumeId, resumeFile);
+                    } catch (error) {
+                        console.error('Unable to store resume.', error);
+                        applicationFormStatus.textContent = 'The resume could not be saved in this browser. Please try again.';
                         return;
                     }
 

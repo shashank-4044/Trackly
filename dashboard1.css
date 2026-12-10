@@ -1,12 +1,13 @@
 :root {
     color-scheme: light;
-    --ink: #172d2a;
-    --muted: #6c7d79;
-    --green: #2e7665;
-    --green-dark: #245f52;
-    --paper: #f7f8f5;
-    --line: #e8ece7;
-    --white: #fff;
+    --ink: #1B3A5C;
+    --muted: #4F6480;
+    --green: #2F6FB5;
+    --green-dark: #1B3A5C;
+    --paper: #F5F7FA;
+    --line: #D9E2EC;
+    --white: #F5F7FA;
+    --accent: #F2A541;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 16px;
     font-synthesis: none;
@@ -407,6 +408,67 @@ a {
 
 .application-form input::placeholder {
     color: #a0aaa5;
+}
+
+.application-form input[type="file"] {
+    padding: 8px 10px;
+    line-height: 23px;
+}
+
+.resume-button {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    padding: 0 9px;
+    border: 1px solid #d9e5de;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resume-dialog {
+    width: min(900px, calc(100% - 32px));
+    height: min(820px, calc(100vh - 32px));
+    padding: 0;
+    border: 1px solid #e5eae5;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(23, 45, 42, .22);
+}
+
+.resume-dialog::backdrop {
+    background: rgba(23, 45, 42, .42);
+    backdrop-filter: blur(2px);
+}
+
+.resume-dialog-heading {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.resume-dialog-heading strong {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resume-viewer {
+    width: 100%;
+    height: calc(100% - 58px);
+    border: 0;
+    background: #eef1ed;
 }
 
 .application-review-note {
@@ -1346,4 +1408,213 @@ h1 {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
+}
+
+/* Shared five-color palette overrides */
+.sidebar,
+.topbar,
+.stat-card,
+.panel,
+.role-switch,
+.application-dialog,
+.resume-dialog,
+.application-review-card,
+.application-cancel,
+.back-to-overview,
+.calendar-date,
+.bottom-note {
+    background: var(--white);
+    border-color: var(--line);
+}
+
+.nav-link,
+.back-link,
+.breadcrumb,
+.profile-email,
+.sign-out,
+.workspace-label,
+.section-kicker,
+.welcome-row > div:first-child > p,
+.view-heading p,
+.panel-heading p,
+.stat-top,
+.stat-card > small,
+.person-cell small,
+.date-cell,
+.list-row.list-header,
+.schedule-item > div p,
+.upcoming-empty,
+.schedule-empty,
+.upcoming-item p,
+.application-review-heading p,
+.application-review-schedule,
+.application-review-empty,
+.application-review-schedule,
+.application-schedule-summary,
+.application-review-note,
+.application-form-status,
+.bottom-note p,
+.application-feedback,
+.demo-badge,
+.sidebar-tip p,
+.application-schedule-form label,
+.application-form > label {
+    color: var(--muted);
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link.active > span,
+.role-tab:hover,
+.role-tab.selected,
+.panel-action,
+.calendar-link,
+.section-kicker,
+.schedule-type,
+.stat-card > small,
+.brand-mark,
+.tip-icon,
+.calendar-date,
+.bottom-note .note-mark,
+.added-company {
+    color: var(--green-dark);
+}
+
+.nav-link:hover,
+.nav-link.active,
+.role-tab:hover,
+.role-tab.selected,
+.sidebar-tip,
+.tip-icon,
+.stat-icon.mint,
+.calendar-date,
+.bottom-note,
+.application-feedback,
+.added-company {
+    background: var(--mint);
+}
+
+.brand-mark,
+.add-application-button,
+.application-form-actions .add-application-button,
+.demo-badge span,
+.person-avatar,
+.profile-avatar {
+    background: var(--green);
+    color: #FFFFFF;
+}
+
+.add-application-button:hover,
+.application-form-actions .add-application-button:hover {
+    background: var(--green-dark);
+}
+
+.stat-icon.gold,
+.status.review,
+.status.pending,
+.muted-date,
+.profile-avatar,
+.application-delete-button {
+    background: #F5D9A8;
+    color: var(--ink);
+}
+
+.stat-icon.blue,
+.status.applied,
+.status.interview,
+.status.offer,
+.status.rejected {
+    background: #DCE9F5;
+    color: var(--green-dark);
+}
+
+.status.rejected,
+.application-delete-button {
+    border: 1px solid var(--line);
+}
+
+.status,
+.calendar-date,
+.stat-icon,
+.company-mark,
+.profile-avatar,
+.person-avatar,
+.tip-icon,
+.note-mark {
+    border-color: var(--line);
+}
+
+.application-review-card,
+.application-form input,
+.application-form select,
+.application-schedule-form input,
+.application-cancel,
+.back-to-overview,
+.application-delete-button,
+.resume-button,
+.dialog-close,
+.demo-badge,
+.sidebar-tip,
+.profile-avatar,
+.topbar,
+.sidebar,
+.schedule-item,
+.upcoming-item,
+.list-row,
+.list-row.list-header,
+.resume-dialog-heading,
+.bottom-note,
+.stat-card,
+.panel,
+.role-switch {
+    border-color: var(--line);
+}
+
+.application-dialog,
+.resume-dialog,
+.application-form input,
+.application-schedule-form input,
+.application-review-card,
+.application-cancel,
+.back-to-overview,
+.application-delete-button,
+.resume-button,
+.dialog-close,
+.resume-viewer {
+    background: var(--white);
+}
+
+.application-form input,
+.application-schedule-form input,
+.application-cancel,
+.back-to-overview,
+.application-delete-button,
+.resume-button,
+.dialog-close {
+    color: var(--ink);
+}
+
+.sparkle,
+.bottom-note p strong,
+.schedule-item > div strong,
+.upcoming-item > div strong,
+.application-review-heading h3,
+.view-heading h1,
+.welcome-row h1 {
+    color: var(--ink);
+}
+
+.sparkle,
+.stat-icon.gold,
+.muted-date {
+    color: var(--accent);
+}
+
+.application-feedback,
+.login-status[data-state="success"] {
+    border-color: var(--line);
+}
+
+:focus-visible {
+    outline-color: var(--accent);
 }

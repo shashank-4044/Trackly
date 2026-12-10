@@ -1,13 +1,14 @@
 :root {
     color-scheme: light;
-    --ink: #172d2a;
-    --muted: #6c7d79;
-    --green: #2e7665;
-    --green-dark: #245f52;
-    --mint: #e7f2eb;
-    --paper: #f7f8f5;
-    --line: #e8ece7;
-    --white: #fff;
+    --ink: #1B3A5C;
+    --muted: #1B3A5C;
+    --green: #2F6FB5;
+    --green-dark: #1B3A5C;
+    --mint: #D9E2EC;
+    --paper: #F5F7FA;
+    --line: #D9E2EC;
+    --white: #F5F7FA;
+    --accent: #F2A541;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 16px;
     font-synthesis: none;
@@ -654,6 +655,10 @@ h1 span,
     cursor: pointer;
 }
 
+.role-content details + details {
+    margin-top: 10px;
+}
+
 .role-content summary::-webkit-details-marker {
     display: none;
 }
@@ -1081,4 +1086,196 @@ h1 span,
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
+}
+
+/* Shared five-color palette overrides */
+.site-header,
+.dashboard-preview,
+.preview-topbar,
+.application-panel,
+.role-card,
+.site-footer {
+    border-color: var(--line);
+}
+
+.main-nav a,
+.header-login,
+.text-link,
+.social-proof p,
+.preview-search,
+.preview-greeting p,
+.stat-card > span,
+.company-details small,
+.floating-note small,
+.role-label,
+.access-note,
+.how-heading p,
+.feature p,
+.feature-number,
+.site-footer p,
+.footer-copyright,
+.login-form label,
+.login-form input,
+.application-form > label {
+    color: var(--muted);
+}
+
+.eyebrow,
+.mini-mark,
+.brand-mark,
+.button-primary,
+.preview-add,
+.seeker-link,
+.recruiter-link,
+.recruiter-submit {
+    color: #FFFFFF;
+}
+
+.preview-date,
+.role-label,
+.section-kicker,
+.feature-arrow,
+.panel-heading span,
+.text-link span,
+.header-login span {
+    color: var(--green-dark);
+}
+
+.sparkle,
+.preview-greeting h2 span {
+    color: var(--accent);
+}
+
+.eyebrow,
+.preview-glow,
+.preview-profile,
+.avatar-one,
+.avatar-two,
+.avatar-three,
+.recruiter-icon,
+.role-card,
+.how-section,
+.role-link,
+.seeker-icon,
+.note-icon,
+.bottom-note,
+.brand-mark,
+.mini-mark,
+.button-primary,
+.preview-add,
+.recruiter-link,
+.recruiter-submit {
+    background: var(--mint);
+}
+
+.button-primary,
+.preview-add,
+.mini-mark,
+.brand-mark,
+.seeker-link,
+.recruiter-link,
+.recruiter-submit {
+    background: var(--green);
+}
+
+.button-primary:hover,
+.seeker-link:hover,
+.recruiter-link:hover,
+.recruiter-submit:hover {
+    background: var(--green-dark);
+}
+
+.eyebrow,
+.header-login,
+.login-form input,
+.application-form input,
+.application-form select,
+.role-card,
+.dashboard-preview,
+.preview-topbar,
+.preview-search,
+.stat-card,
+.application-panel,
+.feature-list,
+.feature,
+.floating-note {
+    border-color: var(--line);
+}
+
+.eyebrow-dot,
+.eyebrow {
+    color: var(--green-dark);
+}
+
+.eyebrow-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px #F5D9A8;
+}
+
+.preview-greeting h2 span,
+.stat-card small,
+.stat-card strong,
+.company-details strong,
+.panel-heading strong,
+.feature h3,
+.role-content h3,
+.section-intro h2,
+.how-heading h2,
+.social-proof strong,
+.bottom-note p strong {
+    color: var(--ink);
+}
+
+.recruiter-icon,
+.recruiter-submit,
+.preview-greeting h2 span,
+.avatar-one,
+.avatar-two,
+.avatar-three,
+.status-review,
+.status-pending,
+.login-status[data-state="error"] {
+    color: var(--green-dark);
+}
+
+.recruiter-icon {
+    background: #F5D9A8;
+}
+
+.how-section,
+.bottom-note,
+.application-feedback,
+.login-status[data-state="success"] {
+    background: var(--mint);
+}
+
+.status-interview,
+.status-offer,
+.status-applied,
+.status-review,
+.status-pending,
+.status-rejected {
+    border: 1px solid var(--line);
+}
+
+.status-interview,
+.status-offer,
+.status-applied {
+    background: #DCE9F5;
+    color: var(--green-dark);
+}
+
+.status-review,
+.status-pending {
+    background: #F5D9A8;
+    color: var(--ink);
+}
+
+.status-rejected {
+    background: #E8EDF3;
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline-color: var(--accent);
 }
