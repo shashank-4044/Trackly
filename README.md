@@ -133,3 +133,8 @@ No external libraries or runtime dependencies are used.
 - Anyone with access to the browser profile can inspect or modify local demo data.
 - Opening a dashboard in another browser or device will not share accounts or applications.
 - PBKDF2 password handling improves the demo, but it is not a substitute for server-side authentication.
+
+## New features
+
+- Candidates can upload their resume in PDF format.
+- Changed color palette to #F5F7FA #D9E2EC #2F6FB5 #1B3A5C #F2A541 
