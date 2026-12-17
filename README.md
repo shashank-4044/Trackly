@@ -147,3 +147,4 @@ No external libraries or runtime dependencies are used.
 
 - Candidates can upload their resume in PDF format.
 - Changed color palette to #F5F7FA #D9E2EC #2F6FB5 #1B3A5C #F2A541 
+- Added Light/Dark theme as per user's desire.
