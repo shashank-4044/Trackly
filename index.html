@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="style.css?v=3">
         <link rel="stylesheet" href="button-color-inspector.css?v=1">
         <link rel="stylesheet" href="theme.css?v=1">
+        <script src="data-cleanup.js"></script>
         <script>
             try {
                 const themePreference = localStorage.getItem("trackly.theme.v1");
@@ -193,45 +194,11 @@
         <script>
             const accountPrefix = "trackly.demo.account.v1";
             const sessionKey = "trackly.demo.session.v1";
-            const applicationStorageKey = "tracklyApplications";
-            const dataCleanupKey = "trackly.demo.data-cleanup.v1";
-            const credentialsPurgeKey = "trackly.demo.credentials-purge.v1";
             const passwordIterations = 150000;
             const requiredPasswordLength = 8;
             const sessionMessage = document.getElementById("session-message");
             const signOutButton = document.getElementById("sign-out");
             class DemoAuthError extends Error {}
-
-            function clearExistingDemoData() {
-                try {
-                    if (localStorage.getItem(credentialsPurgeKey) === "complete") {
-                        return;
-                    }
-                    const keysToRemove = [];
-                    for (let index = 0; index < localStorage.length; index += 1) {
-                        const key = localStorage.key(index);
-                        if (
-                            key === sessionKey ||
-                            key === applicationStorageKey ||
-                            key === dataCleanupKey ||
-                            (key && key.startsWith(`${accountPrefix}:`))
-                        ) {
-                            keysToRemove.push(key);
-                        }
-                    }
-                    keysToRemove.forEach((key) => localStorage.removeItem(key));
-                    localStorage.setItem(credentialsPurgeKey, "complete");
-
-                    if (globalThis.indexedDB) {
-                        const resumeDeleteRequest = indexedDB.deleteDatabase("trackly-resumes");
-                        resumeDeleteRequest.onerror = () => {
-                            console.error("Could not clear saved Trackly resumes.");
-                        };
-                    }
-                } catch (error) {
-                    throw new DemoAuthError("Could not clear previous local demo data. Check browser storage and try again.", { cause: error });
-                }
-            }
 
             function setStatus(element, message, state = "") {
                 element.textContent = message;
@@ -340,6 +307,21 @@
                 showSession(session.role, session.email);
             }
 
+            function openDashboard(tab) {
+                const dashboardUrl = new URL("dashboard.html?v=2", window.location.href).href;
+                if (tab && !tab.closed) {
+                    try {
+                        tab.location.replace(dashboardUrl);
+                        return true;
+                    } catch (error) {
+                        console.error("Could not navigate the new dashboard tab.", error);
+                        tab.close();
+                    }
+                }
+                window.location.assign(dashboardUrl);
+                return false;
+            }
+
             async function handleAuthSubmit(event) {
                 event.preventDefault();
                 const form = event.currentTarget;
@@ -361,17 +343,35 @@
                     return;
                 }
 
+                let dashboardTab = null;
                 try {
+                    dashboardTab = window.open("about:blank", "_blank");
+                    if (dashboardTab) {
+                        dashboardTab.opener = null;
+                    }
+                } catch (error) {
+                    console.error("Could not prepare a new dashboard tab.", error);
+                }
+                const closePendingDashboard = () => {
+                    if (dashboardTab && !dashboardTab.closed) {
+                        dashboardTab.close();
+                    }
+                };
+
+                try {
+                    await tracklyDataCleanup;
                     const key = accountKey(role, email);
                     if (isRegistration) {
                         if (storageGet(key)) {
                             setStatus(status, "A demo account already exists for this role and email. Sign in instead.", "error");
+                            closePendingDashboard();
                             return;
                         }
                     } else {
                         const savedAccount = storageGet(key);
                         if (!savedAccount) {
                             setStatus(status, "No demo account exists for this role and email in this browser. Create one first.", "error");
+                            closePendingDashboard();
                             return;
                         }
                         const account = JSON.parse(savedAccount);
@@ -401,9 +401,9 @@
                         }));
                         storageSet(sessionKey, JSON.stringify({ role, email }));
                         showSession(role, email);
-                        setStatus(status, "Demo account created. Opening the dashboard.", "success");
                         form.reset();
-                        window.location.assign(new URL("dashboard.html?v=2", window.location.href).href);
+                        const openedInNewTab = openDashboard(dashboardTab);
+                        setStatus(status, openedInNewTab ? "Demo account created. Opening the dashboard in a new tab." : "Pop-up blocked. Opening the dashboard in this tab.", "success");
                         return;
                     }
 
@@ -411,14 +411,16 @@
                     const verifier = await passwordVerifier(password, base64ToBytes(account.salt));
                     if (!equalStrings(verifier, account.verifier)) {
                         setStatus(status, "Email or password is incorrect for this local demo account.", "error");
+                        closePendingDashboard();
                         return;
                     }
                     storageSet(sessionKey, JSON.stringify({ role, email }));
                     showSession(role, email);
-                    setStatus(status, "Signed in. Opening the dashboard.", "success");
                     form.reset();
-                    window.location.assign(new URL("dashboard.html?v=2", window.location.href).href);
+                    const openedInNewTab = openDashboard(dashboardTab);
+                    setStatus(status, openedInNewTab ? "Signed in. Opening the dashboard in a new tab." : "Pop-up blocked. Opening the dashboard in this tab.", "success");
                 } catch (error) {
+                    closePendingDashboard();
                     console.error("Local demo authentication failed.", error);
                     const message = error instanceof DemoAuthError
                         ? error.message
@@ -442,16 +444,13 @@
                 }
             });
 
-            try {
-                clearExistingDemoData();
-                sessionMessage.textContent = "All saved Trackly demo accounts, passwords, emails, sessions, applications, and resumes were deleted.";
+            tracklyDataCleanup.then(() => {
+                sessionMessage.textContent = "Previously saved Trackly accounts, sessions, applications, preferences, and resumes were deleted.";
                 restoreSession();
-            } catch (error) {
+            }).catch((error) => {
                 console.error("Could not restore local demo sign-in.", error);
-                sessionMessage.textContent = error instanceof DemoAuthError
-                    ? error.message
-                    : "Could not read the saved local demo sign-in.";
-            }
+                sessionMessage.textContent = error.message;
+            });
         </script>
         <script src="button-color-inspector.js?v=1" defer></script>
         <script src="theme-toggle.js?v=1" defer></script>

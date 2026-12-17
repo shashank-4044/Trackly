@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="dashboard1.css?v=2">
         <link rel="stylesheet" href="button-color-inspector.css?v=1">
         <link rel="stylesheet" href="theme.css?v=1">
+        <script src="data-cleanup.js"></script>
         <script>
             try {
                 const themePreference = localStorage.getItem("trackly.theme.v1");
@@ -198,28 +199,12 @@
             <iframe class="resume-viewer" id="resume-viewer" title="Candidate resume PDF"></iframe>
         </dialog>
         <script>
-            (() => {
-            const accountPrefix = 'trackly.demo.account.v1';
+            (async () => {
             const sessionKey = 'trackly.demo.session.v1';
             const applicationStorageKey = 'tracklyApplications';
-            const dataCleanupKey = 'trackly.demo.data-cleanup.v1';
             let session;
             try {
-                if (localStorage.getItem(dataCleanupKey) !== 'complete') {
-                    const keysToRemove = [];
-                    for (let index = 0; index < localStorage.length; index += 1) {
-                        const key = localStorage.key(index);
-                        if (
-                            key === sessionKey ||
-                            key === applicationStorageKey ||
-                            (key && key.startsWith(`${accountPrefix}:`))
-                        ) {
-                            keysToRemove.push(key);
-                        }
-                    }
-                    keysToRemove.forEach((key) => localStorage.removeItem(key));
-                    localStorage.setItem(dataCleanupKey, 'complete');
-                }
+                await tracklyDataCleanup;
                 session = JSON.parse(localStorage.getItem(sessionKey) || 'null');
             } catch (error) {
                 console.error('Unable to read the local demo sign-in.', error);

@@ -109,18 +109,21 @@ Approved schedules can be viewed on the dashboard. Past follow-up and interview 
 
 ## Browser storage
 
-Trackly uses `localStorage` for demo data:
+Trackly uses browser storage for demo data:
 
 | Key | Data |
 | --- | --- |
 | `trackly.demo.account.v1:<role>:<email>` | Local account salt and PBKDF2 password verifier |
 | `trackly.demo.session.v1` | Current role and email |
 | `tracklyApplications` | Submitted applications and schedules |
-| `trackly.demo.data-cleanup.v1` | Demo cleanup marker |
+| `trackly.theme.v1` | Theme preference |
+| `trackly-resumes` (IndexedDB) | Uploaded PDF resumes |
 
 Accounts are namespaced by role and normalized email address. Password verifiers are generated with PBKDF2-SHA-256 and 150,000 iterations. Password values are not stored directly.
 
-Do not enter real passwords or sensitive information. Clearing site data removes Trackly accounts and application records from the current browser profile.
+On the next visit after this update, Trackly automatically removes previously saved Trackly accounts, sessions, applications, preferences, and uploaded resumes from this browser. The cleanup must complete before sign-in or dashboard data is loaded. If another Trackly tab is using the resume database, close it and reload to finish cleanup. New demo accounts and application data may be saved afterward.
+
+Do not enter real passwords or sensitive information. This cleanup only applies to the current browser profile and origin; it cannot delete data from another browser or device.
 
 ## Technology
 
