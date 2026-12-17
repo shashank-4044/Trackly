@@ -34,6 +34,10 @@ The project is built with HTML, CSS, and vanilla JavaScript. It does not require
 - Automatic removal of past follow-up and interview dates.
 - Cross-tab updates through the browser `storage` event.
 - Accessible form labels, status messages, keyboard focus styles, dialogs, and reduced-motion support.
+- Browser-based button color inspector with per-button color overrides saved locally.
+- User-selectable dark and light themes shared across the landing page and dashboard.
+
+Use the fixed theme toggle in the lower-left corner to switch between dark and light mode. The selection is saved in the current browser and applies to both pages.
 
 ## Pages
 
@@ -43,6 +47,10 @@ The project is built with HTML, CSS, and vanilla JavaScript. It does not require
 | `dashboard.html` | Candidate and recruiter dashboard |
 | `style.css` | Landing page styles |
 | `dashboard1.css` | Dashboard styles |
+| `button-color-inspector.js` | Shared inspect-mode button color editor |
+| `button-color-inspector.css` | Shared inspect-mode controls and selection styles |
+| `theme-toggle.js` | Shared dark/light theme toggle |
+| `theme.css` | Theme colors and toggle styles |
 | `trackly-logo.png` | PNG Trackly logo asset |
 | `trackly-logo.jpg` | JPG Trackly logo asset |
 
@@ -72,6 +80,7 @@ Alternatively, use a VS Code Live Server extension or another static file server
 4. Enter an email and a password containing exactly eight characters.
 5. Confirm the password when creating an account.
 6. The dashboard opens in a separate browser tab.
+7. Choose **Inspect buttons**, select a button, and use the color picker to change its background color. Colors are saved in the current browser.
 
 Use the **Sign out** button to end the current local session. The saved demo account remains in the browser unless browser storage is cleared.
 

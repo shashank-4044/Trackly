@@ -6,6 +6,18 @@
         <meta name="theme-color" content="#F5F7FA">
         <meta name="description" content="Keep every job application organized, follow up with confidence, and find your next opportunity with Trackly.">
         <link rel="stylesheet" href="style.css?v=3">
+        <link rel="stylesheet" href="button-color-inspector.css?v=1">
+        <link rel="stylesheet" href="theme.css?v=1">
+        <script>
+            try {
+                const themePreference = localStorage.getItem("trackly.theme.v1");
+                if (themePreference === "light" || themePreference === "dark") {
+                    document.documentElement.dataset.theme = themePreference;
+                }
+            } catch (error) {
+                console.error("Could not load the saved Trackly theme.", error);
+            }
+        </script>
         <title>Trackly — Your job search, in one place</title>
     </head>
     <body>
@@ -441,5 +453,7 @@
                     : "Could not read the saved local demo sign-in.";
             }
         </script>
+        <script src="button-color-inspector.js?v=1" defer></script>
+        <script src="theme-toggle.js?v=1" defer></script>
     </body>
 </html>
