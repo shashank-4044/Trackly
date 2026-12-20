@@ -7,23 +7,71 @@
     --status-red: #FAECEA;
 }
 
+:root:not([data-theme="dark"]) .main-nav a:hover,
+:root:not([data-theme="dark"]) .header-login:hover,
+:root:not([data-theme="dark"]) .back-link:hover,
+:root:not([data-theme="dark"]) .sign-out:hover,
+:root:not([data-theme="dark"]) .text-link:hover,
+:root:not([data-theme="dark"]) .panel-action:hover,
+:root:not([data-theme="dark"]) .calendar-link:hover {
+    color: var(--hover-active);
+}
+
+:root:not([data-theme="dark"]) .nav-link:hover,
+:root:not([data-theme="dark"]) .nav-link.active,
+:root:not([data-theme="dark"]) .role-tab:hover,
+:root:not([data-theme="dark"]) .role-tab.selected,
+:root:not([data-theme="dark"]) .button-primary:hover,
+:root:not([data-theme="dark"]) .seeker-link:hover,
+:root:not([data-theme="dark"]) .recruiter-link:hover,
+:root:not([data-theme="dark"]) .recruiter-submit:hover,
+:root:not([data-theme="dark"]) .add-application-button:hover,
+:root:not([data-theme="dark"]) .application-form-actions .add-application-button:hover,
+:root:not([data-theme="dark"]) .application-cancel:hover,
+:root:not([data-theme="dark"]) .dialog-close:hover,
+:root:not([data-theme="dark"]) #theme-toggle:hover {
+    background: var(--hover-active);
+    color: var(--ink);
+}
+
+:root:not([data-theme="dark"]) .button-primary:active,
+:root:not([data-theme="dark"]) .seeker-link:active,
+:root:not([data-theme="dark"]) .recruiter-link:active,
+:root:not([data-theme="dark"]) .recruiter-submit:active,
+:root:not([data-theme="dark"]) .add-application-button:active,
+:root:not([data-theme="dark"]) .role-tab:active,
+:root:not([data-theme="dark"]) .nav-link:active {
+    background: var(--hover-active);
+    color: var(--ink);
+}
+
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --ink: #E7EEF7;
-    --muted: #A9B7C8;
-    --green: #2F6FB5;
-    --green-dark: #A8CDF7;
-    --paper: #111923;
-    --line: #36475B;
-    --white: #1B2735;
-    --mint: #243447;
-    --accent: #F2A541;
-    --surface-muted: #2A3A4B;
-    --field: #131E2A;
-    --status-blue: #26394D;
-    --status-green: #263E37;
-    --status-amber: #493B25;
-    --status-red: #452C2B;
+    --ink: #FAFAFA;
+    --muted: #A1A1AA;
+    --green: #8B5CF6;
+    --green-dark: #10B981;
+    --paper: #18181B;
+    --line: #3F3F46;
+    --white: #27272A;
+    --mint: #27272A;
+    --accent: #10B981;
+    --violet: #8B5CF6;
+    --emerald: #10B981;
+    --surface-muted: #27272A;
+    --field: #18181B;
+    --status-blue: #27272A;
+    --status-green: #27272A;
+    --status-amber: #27272A;
+    --status-red: #27272A;
+}
+
+:root[data-theme="dark"] body.landing-page {
+    --paper: #121212;
+}
+
+:root[data-theme="dark"] body.dashboard-page {
+    --paper: #18181B;
 }
 
 :root[data-theme="dark"] body {
@@ -93,8 +141,53 @@
 :root[data-theme="dark"] .recruiter-link:hover,
 :root[data-theme="dark"] .add-application-button:hover,
 :root[data-theme="dark"] .application-form-actions .add-application-button:hover {
-    background: #25598F;
+    background: var(--green-dark);
     color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .nav-link.active,
+:root[data-theme="dark"] .nav-link.active > span,
+:root[data-theme="dark"] .role-tab.selected,
+:root[data-theme="dark"] .nav-link:hover,
+:root[data-theme="dark"] .role-tab:hover {
+    background: var(--emerald);
+    color: #18181B;
+}
+
+:root[data-theme="dark"] .nav-link:active,
+:root[data-theme="dark"] .role-tab:active,
+:root[data-theme="dark"] .button-primary:active,
+:root[data-theme="dark"] .seeker-link:active,
+:root[data-theme="dark"] .recruiter-link:active,
+:root[data-theme="dark"] .recruiter-submit:active,
+:root[data-theme="dark"] .add-application-button:active {
+    background: var(--emerald);
+    color: #18181B;
+}
+
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .mini-mark,
+:root[data-theme="dark"] .button-primary,
+:root[data-theme="dark"] .preview-add,
+:root[data-theme="dark"] .seeker-link,
+:root[data-theme="dark"] .recruiter-link,
+:root[data-theme="dark"] .recruiter-submit,
+:root[data-theme="dark"] .add-application-button,
+:root[data-theme="dark"] .application-form-actions .add-application-button {
+    background: var(--violet);
+    color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .role-card,
+:root[data-theme="dark"] .how-section,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .sidebar-tip,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .role-switch,
+:root[data-theme="dark"] .application-feedback,
+:root[data-theme="dark"] .bottom-note {
+    background: var(--white);
 }
 
 :root[data-theme="dark"] .status-interview,

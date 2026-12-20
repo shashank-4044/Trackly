@@ -22,7 +22,9 @@
         toggle.title = `Switch to ${nextTheme} mode`;
         icon.textContent = isDark ? "☀" : "☾";
         label.textContent = `${nextTheme[0].toUpperCase()}${nextTheme.slice(1)} mode`;
-        themeColor?.setAttribute("content", isDark ? "#111923" : "#F5F7FA");
+        themeColor?.setAttribute("content", isDark
+            ? (document.body.classList.contains("landing-page") ? "#121212" : "#18181B")
+            : "#EEEFF5");
     }
 
     toggle.addEventListener("click", () => {
